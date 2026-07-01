@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
 <title>Miraculous Minds — Weekly Lesson Planner</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
@@ -21,7 +21,6 @@
   --sky-l:   #e8f6fb;
   --lav-l:   #f5f0fb;
   --yellow-l:#fdfbe8;
-  --white:   #ffffff;
   --bg:      #f4f6fb;
   --text:    #1c2340;
   --muted:   #6b7280;
@@ -30,173 +29,157 @@
   --shadow:  0 2px 14px rgba(71,95,171,0.10);
 }
 
+html { -webkit-text-size-adjust: 100%; }
 body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
 
 /* HEADER */
 .site-header {
-  background: var(--navy); padding: 0 24px; display: flex; align-items: center;
-  justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 200;
+  background: var(--navy); padding: 0 20px; display: flex; align-items: center;
+  justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 200;
   box-shadow: 0 3px 16px rgba(71,95,171,0.22);
 }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-dot { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--yellow)); flex-shrink: 0; }
-.brand-name { color: white; font-size: 15px; font-weight: 700; line-height: 1.1; }
-.brand-sub  { color: rgba(255,255,255,0.65); font-size: 11px; font-weight: 500; }
-.header-actions { display: flex; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-dot { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--yellow)); flex-shrink: 0; }
+.brand-name { color: white; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.brand-sub  { color: rgba(255,255,255,0.65); font-size: 10px; font-weight: 500; }
+.header-actions { display: flex; gap: 8px; flex-shrink: 0; }
 
 .color-stripe { height: 5px; background: linear-gradient(to right, var(--orange), var(--yellow), var(--green), var(--sky), var(--lav), var(--navy)); }
 
 /* BUTTONS */
-.btn { border: none; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; border-radius: 8px; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.btn-sm  { padding: 7px 14px; font-size: 12px; }
-.btn-md  { padding: 10px 20px; font-size: 13px; }
+.btn { border: none; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; border-radius: 8px; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; touch-action: manipulation; }
+.btn-sm  { padding: 8px 14px; font-size: 12px; }
+.btn-md  { padding: 11px 20px; font-size: 13px; }
 .btn-lg  { padding: 13px 28px; font-size: 14px; }
 .btn-ghost  { background: rgba(255,255,255,0.12); color: white; border: 1.5px solid rgba(255,255,255,0.3); }
-.btn-ghost:hover { background: rgba(255,255,255,0.22); }
+.btn-ghost:active { background: rgba(255,255,255,0.25); }
 .btn-orange { background: var(--orange); color: white; box-shadow: 0 2px 8px rgba(243,117,82,0.3); }
-.btn-orange:hover { background: #e0623f; }
+.btn-orange:active { background: #e0623f; }
 .btn-navy   { background: var(--navy); color: white; }
-.btn-navy:hover { background: var(--navy-d); }
+.btn-navy:active { background: var(--navy-d); }
 .btn-outline { background: white; color: var(--navy); border: 2px solid var(--border); }
-.btn-outline:hover { border-color: var(--navy); }
+.btn-outline:active { border-color: var(--navy); }
 
 /* LAYOUT */
-.page { max-width: 980px; margin: 0 auto; padding: 28px 20px; }
+.page { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
 
 /* STEP TABS */
-.steps-nav { display: flex; gap: 6px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 4px; }
+.steps-nav { display: flex; gap: 6px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.steps-nav::-webkit-scrollbar { display: none; }
 .step-tab {
-  display: flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 20px;
+  display: flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 20px;
   font-size: 12px; font-weight: 600; cursor: pointer; border: 2px solid var(--border);
-  background: white; color: var(--muted); transition: all 0.15s; white-space: nowrap;
+  background: white; color: var(--muted); transition: all 0.15s; white-space: nowrap; touch-action: manipulation;
 }
 .step-tab.active { background: var(--navy); color: white; border-color: var(--navy); }
 .step-tab .num {
-  width: 20px; height: 20px; border-radius: 50%; background: var(--border);
-  display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;
+  width: 19px; height: 19px; border-radius: 50%; background: var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0;
 }
 .step-tab.active .num { background: rgba(255,255,255,0.25); color: white; }
 
 /* CARDS */
-.card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 18px; overflow: hidden; }
-.card-header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: #f9fafd; }
-.card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden; }
+.card-header { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid var(--border); background: #f9fafd; }
+.card-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
 .card-title { font-size: 13px; font-weight: 700; color: var(--navy); }
-.card-body { padding: 20px; }
+.card-body { padding: 16px 18px; }
 
 /* FORM */
-label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
 input[type=text], input[type=date], select, textarea {
-  width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 9px 12px;
-  font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--text); background: white;
-  transition: border-color 0.15s, box-shadow 0.15s; outline: none; -webkit-appearance: none;
+  width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px;
+  font-family: 'Poppins', sans-serif; font-size: 14px; color: var(--text); background: white;
+  transition: border-color 0.15s, box-shadow 0.15s; outline: none; -webkit-appearance: none; appearance: none;
 }
 input:focus, select:focus, textarea:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(71,95,171,0.10); }
-textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-.row1 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+textarea { resize: none; overflow: hidden; min-height: 80px; line-height: 1.6; display: block; }
+textarea[id$="-topic"] { min-height: 42px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.row1 { display: grid; grid-template-columns: 1fr; margin-bottom: 12px; }
 .fg   { display: flex; flex-direction: column; }
 
-/* SUBJECT PILLS */
-.subj-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-.subj-pill {
-  padding: 6px 13px; border-radius: 16px; font-size: 12px; font-weight: 600;
-  border: 2px solid var(--border); background: white; cursor: pointer; transition: all 0.15s;
-}
-.subj-pill:hover { border-color: var(--navy); color: var(--navy); }
-.subj-pill.on-ela  { background: var(--navy);   border-color: var(--navy);   color: white; }
-.subj-pill.on-math { background: var(--green);  border-color: var(--green);  color: var(--navy-d); }
-.subj-pill.on-read { background: var(--sky);    border-color: var(--sky);    color: var(--navy-d); }
-
-/* ── WEEKLY GRID ── */
-.week-section { display: none; }
-.week-section.visible { display: block; }
-
-.day-nav { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+/* DAY TABS */
+.day-nav { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+.day-nav::-webkit-scrollbar { display: none; }
 .day-tab {
-  padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer;
+  padding: 9px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer;
   border: 2px solid var(--border); background: white; color: var(--muted); transition: all 0.15s;
+  white-space: nowrap; flex-shrink: 0; touch-action: manipulation;
 }
 .day-tab.active { background: var(--orange); border-color: var(--orange); color: white; }
 
 /* TIME BLOCK CARDS */
-.time-blocks { display: flex; flex-direction: column; gap: 14px; }
-
-.block-card {
-  border-radius: var(--radius); border: 2px solid var(--border); overflow: hidden;
-}
+.time-blocks { display: flex; flex-direction: column; gap: 12px; }
+.block-card { border-radius: var(--radius); border: 2px solid var(--border); overflow: hidden; }
 .block-header {
-  display: flex; align-items: center; gap: 10px; padding: 10px 16px;
-  font-size: 12px; font-weight: 700; letter-spacing: 0.3px;
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.2px; flex-wrap: wrap;
 }
-.block-time { font-size: 11px; font-weight: 600; opacity: 0.75; margin-left: auto; }
-.block-body { padding: 14px 16px; background: white; }
+.block-time { font-size: 10px; font-weight: 600; opacity: 0.7; margin-left: auto; white-space: nowrap; }
+.block-body { padding: 13px 14px; background: white; }
 
-/* Block type colors */
 .block-greeting { border-color: var(--yellow); }
 .block-greeting .block-header { background: var(--yellow-l); color: var(--navy-d); }
-
 .block-intensive { border-color: var(--navy); }
 .block-intensive .block-header { background: #eef1f9; color: var(--navy); }
-
-.block-break { border-color: var(--border); opacity: 0.6; }
+.block-break { border-color: var(--border); opacity: 0.55; }
 .block-break .block-header { background: #f4f4f4; color: var(--muted); font-style: italic; }
-
 .block-lunch { border-color: var(--orange); }
 .block-lunch .block-header { background: var(--orange-l); color: var(--navy-d); }
+.block-stem { border-color: var(--green); }
+.block-stem .block-header { background: var(--green-l); color: var(--navy-d); }
+.block-ss   { border-color: var(--lav); }
+.block-ss   .block-header { background: var(--lav-l); color: var(--navy-d); }
+.block-art  { border-color: var(--sky); }
+.block-art  .block-header { background: var(--sky-l); color: var(--navy-d); }
 
-.block-stem  { border-color: var(--green); }
-.block-stem  .block-header { background: var(--green-l);  color: var(--navy-d); }
-.block-ss    { border-color: var(--lav); }
-.block-ss    .block-header { background: var(--lav-l);    color: var(--navy-d); }
-.block-art   { border-color: var(--sky); }
-.block-art   .block-header { background: var(--sky-l);    color: var(--navy-d); }
-
-/* SUBJECT SELECTOR inside intensive */
-.intens-subj-row { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
-.intens-pill {
-  padding: 5px 12px; border-radius: 14px; font-size: 11px; font-weight: 700;
+/* SUBJECT PILLS */
+.pill-row { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+.pill {
+  padding: 7px 14px; border-radius: 16px; font-size: 12px; font-weight: 700;
   border: 2px solid var(--border); background: white; cursor: pointer; transition: all 0.15s;
+  touch-action: manipulation; user-select: none;
 }
-.intens-pill:hover { border-color: var(--navy); }
-.intens-pill.sel-ela  { background: var(--navy);  border-color: var(--navy);  color: white; }
-.intens-pill.sel-math { background: var(--green); border-color: var(--green); color: var(--navy-d); }
-.intens-pill.sel-read { background: var(--sky);   border-color: var(--sky);   color: var(--navy-d); }
+.pill:active { opacity: 0.85; }
+.pill.sel-ela   { background: var(--navy);   border-color: var(--navy);   color: white; }
+.pill.sel-math  { background: var(--green);  border-color: var(--green);  color: var(--navy-d); }
+.pill.sel-read  { background: var(--sky);    border-color: var(--sky);    color: var(--navy-d); }
+.pill.sel-stem  { background: var(--green);  border-color: var(--green);  color: var(--navy-d); }
+.pill.sel-ss    { background: var(--lav);    border-color: var(--lav);    color: var(--navy-d); }
+.pill.sel-art   { background: var(--sky);    border-color: var(--sky);    color: var(--navy-d); }
 
-.intens-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* BLOCK INNER FIELDS */
+.block-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-/* AFTERNOON CYCLE BANNER */
+/* CYCLE BANNER */
 .cycle-banner {
   background: #f9fafd; border: 1.5px solid var(--border); border-radius: 8px;
-  padding: 8px 14px; font-size: 11px; color: var(--muted); margin-bottom: 10px;
-  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px; font-size: 11px; color: var(--muted); margin-bottom: 10px;
+  display: none; align-items: flex-start; gap: 6px; line-height: 1.5;
 }
 
-/* OVERVIEW GRID (step 3) */
-.overview-section { display: none; }
-.overview-section.visible { display: block; }
-.overview-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+/* OVERVIEW GRID */
+.overview-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 .ov-day { border-radius: var(--radius); border: 2px solid var(--border); overflow: hidden; }
-.ov-day-head { background: var(--navy); color: white; text-align: center; padding: 8px; font-size: 12px; font-weight: 700; }
-.ov-day-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
-.ov-block { border-radius: 7px; padding: 6px 9px; font-size: 11px; font-weight: 600; line-height: 1.3; }
+.ov-day-head { background: var(--navy); color: white; text-align: center; padding: 8px 4px; font-size: 11px; font-weight: 700; }
+.ov-day-body { padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.ov-block { border-radius: 6px; padding: 5px 7px; font-size: 10px; font-weight: 600; line-height: 1.3; }
 .ov-greeting { background: var(--yellow-l); color: var(--navy-d); }
-.ov-int1    { background: #eef1f9; color: var(--navy); }
-.ov-int2    { background: #eef1f9; color: var(--navy); }
-.ov-int3    { background: #eef1f9; color: var(--navy); }
-.ov-lunch   { background: var(--orange-l); color: var(--navy-d); }
-.ov-stem    { background: var(--green-l);  color: var(--navy-d); }
-.ov-ss      { background: var(--lav-l);    color: var(--navy-d); }
-.ov-art     { background: var(--sky-l);    color: var(--navy-d); }
-.ov-time    { font-size: 10px; font-weight: 500; opacity: 0.65; display: block; margin-top: 1px; }
+.ov-int      { background: #eef1f9; color: var(--navy); }
+.ov-lunch    { background: var(--orange-l); color: var(--navy-d); }
+.ov-stem     { background: var(--green-l); color: var(--navy-d); }
+.ov-ss       { background: var(--lav-l);   color: var(--navy-d); }
+.ov-art      { background: var(--sky-l);   color: var(--navy-d); }
+.ov-blank    { background: #f4f4f4; color: var(--muted); }
+.ov-time     { font-size: 9px; font-weight: 500; opacity: 0.6; display: block; margin-top: 1px; }
 
 /* OUTPUT */
-.output-section { display: none; }
 .output-box {
   background: #f9fafd; border: 1.5px solid var(--border); border-radius: var(--radius);
-  padding: 18px; font-family: 'Poppins', sans-serif; font-size: 12px; line-height: 1.75;
-  white-space: pre-wrap; color: var(--text); max-height: 560px; overflow-y: auto;
+  padding: 16px; font-family: 'Poppins', sans-serif; font-size: 12px; line-height: 1.75;
+  white-space: pre-wrap; color: var(--text); max-height: 520px; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .output-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
@@ -205,32 +188,45 @@ textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
 
 /* TOAST */
 .copy-toast {
-  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: var(--navy); color: white; padding: 11px 22px; border-radius: 24px;
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+  background: var(--navy); color: white; padding: 10px 20px; border-radius: 24px;
   font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 999;
 }
 .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* RESPONSIVE */
-@media (max-width: 640px) {
-  .row2, .row3, .intens-fields { grid-template-columns: 1fr; }
-  .overview-grid { grid-template-columns: 1fr 1fr; }
-  .site-header { padding: 0 14px; }
-  .page { padding: 14px 12px; }
+/* RESPONSIVE — tablet */
+@media (max-width: 700px) {
+  .block-fields { grid-template-columns: 1fr; }
+  .overview-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* RESPONSIVE — phone */
+@media (max-width: 480px) {
+  .row2 { grid-template-columns: 1fr; }
+  .overview-grid { grid-template-columns: 1fr 1fr; }
+  .site-header { padding: 0 12px; }
+  .page { padding: 14px 10px; }
+  .card-body { padding: 13px 12px; }
+  .block-body { padding: 11px 12px; }
+  .btn-md { padding: 11px 16px; font-size: 12px; }
+  .brand-sub { display: none; }
+}
+
+@media (max-width: 360px) {
+  .overview-grid { grid-template-columns: 1fr; }
+}
+
 @media print {
-  .site-header, .color-stripe, .steps-nav, .day-nav, .page-actions, .output-actions, .btn { display: none !important; }
+  .site-header, .color-stripe, .steps-nav, .day-nav, .page-actions, .output-actions { display: none !important; }
   body { background: white; }
   .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
-  .week-section, .overview-section { display: block !important; }
-  .output-section { display: block !important; }
-  .output-box { max-height: none; }
+  [id^="step-"] { display: block !important; }
+  .output-box { max-height: none; border: none; padding: 0; }
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="site-header">
   <div class="brand">
     <div class="brand-dot"></div>
@@ -241,68 +237,23 @@ textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
   </div>
   <div class="header-actions">
     <button class="btn btn-ghost btn-sm" onclick="clearAll()">↺ Clear</button>
-    <button class="btn btn-orange btn-sm" onclick="goStep(3)">✦ Generate Plan</button>
+    <button class="btn btn-orange btn-sm" onclick="goStep(3)">✦ Export</button>
   </div>
 </header>
 <div class="color-stripe"></div>
 
 <main class="page">
 
-  <!-- STEP TABS -->
   <div class="steps-nav">
-    <div class="step-tab active" id="tab-1" onclick="goStep(1)"><span class="num">1</span> Student Info</div>
-    <div class="step-tab"        id="tab-2" onclick="goStep(2)"><span class="num">2</span> Plan Each Day</div>
-    <div class="step-tab"        id="tab-3" onclick="goStep(3)"><span class="num">3</span> Weekly Overview</div>
-    <div class="step-tab"        id="tab-4" onclick="goStep(4)"><span class="num">4</span> Export</div>
+    <div class="step-tab active" id="tab-1" onclick="goStep(1)"><span class="num">1</span> Plan Each Day</div>
+    <div class="step-tab"        id="tab-2" onclick="goStep(2)"><span class="num">2</span> Weekly Overview</div>
+    <div class="step-tab"        id="tab-3" onclick="goStep(3)"><span class="num">3</span> Export</div>
   </div>
 
-  <!-- ══════════════════════════════════════════
-       STEP 1 — STUDENT INFO
-  ══════════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════
+       STEP 1 — DAILY PLANNING
+  ══════════════════════════════════════ -->
   <div id="step-1">
-    <div class="card">
-      <div class="card-header">
-        <div class="card-icon" style="background:#eef1f9;">🎒</div>
-        <span class="card-title">Student & Week Information</span>
-      </div>
-      <div class="card-body">
-        <div class="row2">
-          <div class="fg"><label>Student Name</label><input type="text" id="s-name" placeholder="First name or initials"/></div>
-          <div class="fg"><label>Teacher / Tutor</label><input type="text" id="s-teacher" placeholder="Your name"/></div>
-        </div>
-        <div class="row3">
-          <div class="fg">
-            <label>Grade Level</label>
-            <select id="s-grade">
-              <option value="">— Select —</option>
-              <option>3rd Grade</option><option>4th Grade</option><option>5th Grade</option>
-              <option>6th Grade</option><option>7th Grade</option><option>8th Grade</option>
-              <option>9th Grade</option><option>10th Grade</option>
-            </select>
-          </div>
-          <div class="fg"><label>Week of (Monday)</label><input type="date" id="s-weekof"/></div>
-          <div class="fg">
-            <label>Age Range / Notes</label>
-            <input type="text" id="s-age" placeholder="e.g. Ages 10–13, mixed grades…"/>
-          </div>
-        </div>
-        <div class="row1">
-          <div class="fg"><label>Overall Learning Goals This Week</label><textarea id="s-goals" placeholder="e.g. Strengthen fraction operations, start persuasive essay draft, introduce ecosystems unit…"></textarea></div>
-        </div>
-        <div class="row1">
-          <div class="fg"><label>Accommodations / Notes for Teacher</label><textarea id="s-accomm" style="min-height:56px;" placeholder="e.g. Movement breaks every 20 min, verbal instructions before written tasks…"></textarea></div>
-        </div>
-      </div>
-    </div>
-    <div class="page-actions">
-      <button class="btn btn-orange btn-md" onclick="goStep(2)">Next: Plan Each Day →</button>
-    </div>
-  </div>
-
-  <!-- ══════════════════════════════════════════
-       STEP 2 — DAILY PLANNING
-  ══════════════════════════════════════════ -->
-  <div id="step-2" style="display:none;">
     <div class="day-nav">
       <div class="day-tab active" onclick="showDay('mon',this)">Monday</div>
       <div class="day-tab"       onclick="showDay('tue',this)">Tuesday</div>
@@ -310,20 +261,16 @@ textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
       <div class="day-tab"       onclick="showDay('thu',this)">Thursday</div>
       <div class="day-tab"       onclick="showDay('fri',this)">Friday</div>
     </div>
-
-    <!-- Each day is generated by JS -->
     <div id="day-panels"></div>
-
     <div class="page-actions">
-      <button class="btn btn-outline btn-md" onclick="goStep(1)">← Back</button>
-      <button class="btn btn-orange btn-md" onclick="goStep(3)">Next: Weekly Overview →</button>
+      <button class="btn btn-orange btn-md" onclick="goStep(2)">Weekly Overview →</button>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════
-       STEP 3 — OVERVIEW
-  ══════════════════════════════════════════ -->
-  <div id="step-3" style="display:none;">
+  <!-- ══════════════════════════════════════
+       STEP 2 — OVERVIEW
+  ══════════════════════════════════════ -->
+  <div id="step-2" style="display:none;">
     <div class="card">
       <div class="card-header">
         <div class="card-icon" style="background:#eef1f9;">📅</div>
@@ -334,15 +281,15 @@ textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
       </div>
     </div>
     <div class="page-actions">
-      <button class="btn btn-outline btn-md" onclick="goStep(2)">← Back</button>
-      <button class="btn btn-orange btn-md" onclick="goStep(4)">Next: Export →</button>
+      <button class="btn btn-outline btn-md" onclick="goStep(1)">← Back</button>
+      <button class="btn btn-orange btn-md" onclick="goStep(3)">Export →</button>
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════
-       STEP 4 — EXPORT
-  ══════════════════════════════════════════ -->
-  <div id="step-4" style="display:none;">
+  <!-- ══════════════════════════════════════
+       STEP 3 — EXPORT
+  ══════════════════════════════════════ -->
+  <div id="step-3" style="display:none;">
     <div class="card">
       <div class="card-header">
         <div class="card-icon" style="background:#eef1f9;">📋</div>
@@ -351,79 +298,51 @@ textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
       <div class="card-body">
         <div class="output-box" id="output-text"></div>
         <div class="output-actions">
-          <button class="btn btn-navy btn-md" onclick="copyOutput()">📋 Copy to Clipboard</button>
+          <button class="btn btn-navy btn-md" onclick="copyOutput()">📋 Copy</button>
           <button class="btn btn-outline btn-md" onclick="window.print()">🖨 Print</button>
         </div>
       </div>
     </div>
     <div class="page-actions">
-      <button class="btn btn-outline btn-md" onclick="goStep(3)">← Back</button>
+      <button class="btn btn-outline btn-md" onclick="goStep(2)">← Back</button>
     </div>
   </div>
 
 </main>
-<div class="copy-toast" id="copy-toast">Copied to clipboard!</div>
+<div class="copy-toast" id="copy-toast">Copied!</div>
 
 <script>
-/* ══════════════════════════════════════
-   SCHEDULE STRUCTURE
-══════════════════════════════════════ */
 const DAYS = ['mon','tue','wed','thu','fri'];
 const DAY_LABELS = { mon:'Monday', tue:'Tuesday', wed:'Wednesday', thu:'Thursday', fri:'Friday' };
+const OV_COLORS = { STEM:'ov-stem', 'Social Studies':'ov-ss', Art:'ov-art' };
 
-const BLOCK_COLORS = { STEM:'ov-stem', 'Social Studies':'ov-ss', Art:'ov-art' };
-const BLOCK_CSS    = { STEM:'block-stem', 'Social Studies':'block-ss', Art:'block-art' };
-const AFTN_SUBJECTS = ['STEM','Social Studies','Art'];
-
-const SCHEDULE = [
-  { id:'greeting',  time:'9:00–9:05 AM',    label:'Greeting / Warm-Up',  type:'greeting', fixed:true },
-  { id:'int1',      time:'9:05–10:00 AM',   label:'Intensive Block 1',   type:'intensive' },
-  { id:'break1',    time:'10:00–10:10 AM',  label:'Break',               type:'break',    fixed:true },
-  { id:'int2',      time:'10:10–11:05 AM',  label:'Intensive Block 2',   type:'intensive' },
-  { id:'break2',    time:'11:05–11:15 AM',  label:'Break',               type:'break',    fixed:true },
-  { id:'int3',      time:'11:15 AM–12:00 PM',label:'Intensive Block 3',  type:'intensive' },
-  { id:'lunch',     time:'12:00–12:40 PM',  label:'Lunch',               type:'lunch',    fixed:true },
-  { id:'afternoon', time:'12:40–1:50 PM',   label:'Afternoon Block',     type:'afternoon' },
-  { id:'cleanup',   time:'1:50–2:00 PM',    label:'Clean-Up & Break',    type:'break',    fixed:true },
-];
-
-/* ══════════════════════════════════════
-   STATE — per day, per block
-══════════════════════════════════════ */
 const state = {};
 DAYS.forEach(d => {
   state[d] = {
-    int1:  { subj:'', topic:'', plan:'', notes:'' },
-    int2:  { subj:'', topic:'', plan:'', notes:'' },
-    int3:  { subj:'', topic:'', plan:'', notes:'' },
-    afternoon: { subj:'', topic:'', plan:'', materials:'' },
-    greetingNote: '',
-    lunchNote: '',
+    int1: { subj:'', grade:'', topic:'', plan:'', notes:'' },
+    int2: { subj:'', grade:'', topic:'', plan:'', notes:'' },
+    int3: { subj:'', grade:'', topic:'', plan:'', notes:'' },
+    afternoon: { subj:'', grade:'', topic:'', plan:'', materials:'' },
+    greetingNote:'', lunchNote:''
   };
 });
 
-/* ══════════════════════════════════════
-   STEP NAVIGATION
-══════════════════════════════════════ */
+/* ── STEP NAV ── */
 function goStep(n) {
-  [1,2,3,4].forEach(i => {
+  [1,2,3].forEach(i => {
     document.getElementById('step-'+i).style.display = i===n ? 'block' : 'none';
-    const t = document.getElementById('tab-'+i);
-    if(t) t.classList.toggle('active', i===n);
+    document.getElementById('tab-'+i).classList.toggle('active', i===n);
   });
-  if(n===2) buildDayPanels();
-  if(n===3) buildOverview();
-  if(n===4) buildOutput();
+  if(n===1) buildDayPanels();
+  if(n===2) buildOverview();
+  if(n===3) buildOutput();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-/* ══════════════════════════════════════
-   DAY PANELS
-══════════════════════════════════════ */
-let currentDay = 'mon';
+/* ── DAY PANELS ── */
+let builtPanels = false;
 
 function showDay(day, tabEl) {
-  currentDay = day;
   document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
   tabEl.classList.add('active');
   document.querySelectorAll('.day-panel').forEach(p => p.style.display = 'none');
@@ -432,92 +351,107 @@ function showDay(day, tabEl) {
 
 function buildDayPanels() {
   const container = document.getElementById('day-panels');
-  if(container.dataset.built === '1') { syncStateToForm(); return; }
-
+  if(builtPanels) { restorePills(); return; }
   container.innerHTML = '';
   DAYS.forEach((day, di) => {
     const panel = document.createElement('div');
     panel.className = 'day-panel';
     panel.id = 'panel-'+day;
     panel.style.display = di===0 ? 'block' : 'none';
-
-    panel.innerHTML = buildDayHTML(day, di);
+    panel.innerHTML = buildDayHTML(day);
     container.appendChild(panel);
   });
-
-  container.dataset.built = '1';
+  // auto-expand all textareas
+  document.querySelectorAll('textarea').forEach(ta => {
+    ta.addEventListener('input', autoResize);
+    autoResize.call(ta);
+  });
+  builtPanels = true;
 }
 
-function buildDayHTML(day, di) {
-  return `
-  <div class="time-blocks">
+function autoResize() {
+  this.style.height = 'auto';
+  this.style.height = this.scrollHeight + 'px';
+}
+
+const GRADE_OPTIONS = `
+  <option value="">— Grade —</option>
+  <option>Kindergarten</option><option>1st Grade</option><option>2nd Grade</option>
+  <option>3rd Grade</option><option>4th Grade</option><option>5th Grade</option>
+  <option>6th Grade</option><option>7th Grade</option><option>8th Grade</option>
+  <option>9th Grade</option><option>10th Grade</option><option>11th Grade</option>
+  <option>12th Grade</option><option>Mixed Grades</option>`;
+
+function buildDayHTML(day) {
+  return `<div class="time-blocks">
 
     <!-- GREETING -->
     <div class="block-card block-greeting">
       <div class="block-header">🌅 Greeting / Warm-Up <span class="block-time">9:00–9:05 AM</span></div>
       <div class="block-body">
-        <div class="fg">
-          <label>Warm-Up Activity or Note (optional)</label>
-          <input type="text" id="${day}-greeting" placeholder="e.g. Check-in question, brain teaser, free choice game…" oninput="saveField('${day}','greetingNote',this.value)"/>
+        <div class="fg"><label>Warm-Up Activity (optional)</label>
+          <textarea id="${day}-greet" placeholder="e.g. Check-in question, brain teaser, free choice game…"
+            oninput="sv('${day}','greetingNote',this.value)"></textarea>
         </div>
       </div>
     </div>
 
-    <!-- INTENSIVE 1 -->
-    ${intensiveBlock(day, 'int1', '9:05–10:00 AM', 'Intensive Block 1')}
+    ${intensiveHTML(day,'int1','Intensive Block 1','9:05–10:00 AM')}
 
-    <!-- BREAK -->
     <div class="block-card block-break">
       <div class="block-header">☕ Break <span class="block-time">10:00–10:10 AM</span></div>
     </div>
 
-    <!-- INTENSIVE 2 -->
-    ${intensiveBlock(day, 'int2', '10:10–11:05 AM', 'Intensive Block 2')}
+    ${intensiveHTML(day,'int2','Intensive Block 2','10:10–11:05 AM')}
 
-    <!-- BREAK -->
     <div class="block-card block-break">
       <div class="block-header">☕ Break <span class="block-time">11:05–11:15 AM</span></div>
     </div>
 
-    <!-- INTENSIVE 3 -->
-    ${intensiveBlock(day, 'int3', '11:15 AM–12:00 PM', 'Intensive Block 3')}
+    ${intensiveHTML(day,'int3','Intensive Block 3','11:15 AM–12:00 PM')}
 
     <!-- LUNCH -->
     <div class="block-card block-lunch">
       <div class="block-header">🥗 Lunch <span class="block-time">12:00–12:40 PM</span></div>
       <div class="block-body">
         <div class="fg"><label>Lunch Notes (optional)</label>
-          <input type="text" id="${day}-lunch" placeholder="e.g. Discuss student interest, decompression activity…" oninput="saveField('${day}','lunchNote',this.value)"/>
+          <textarea id="${day}-lunch" placeholder="e.g. Decompression activity, student-led discussion…"
+            oninput="sv('${day}','lunchNote',this.value)"></textarea>
         </div>
       </div>
     </div>
 
-    <!-- AFTERNOON — teacher chooses -->
+    <!-- AFTERNOON -->
     <div class="block-card block-intensive" id="${day}-aftn-card">
-      <div class="block-header" id="${day}-aftn-header">🌀 Afternoon Block <span class="block-time">12:40–1:50 PM</span></div>
+      <div class="block-header" id="${day}-aftn-hdr">🌀 Afternoon Block <span class="block-time">12:40–1:50 PM</span></div>
       <div class="block-body">
         <div style="margin-bottom:10px;">
-          <label>Subject — Teacher's Choice</label>
-          <div class="intens-subj-row">
-            <div class="intens-pill" data-day="${day}" data-subj="STEM"           onclick="selectAftn(this)">🔬 STEM</div>
-            <div class="intens-pill" data-day="${day}" data-subj="Social Studies" onclick="selectAftn(this)">🌍 Social Studies</div>
-            <div class="intens-pill" data-day="${day}" data-subj="Art"            onclick="selectAftn(this)">🎨 Art</div>
+          <label>Subject</label>
+          <div class="pill-row">
+            <div class="pill" data-day="${day}" data-type="aftn" data-subj="STEM"           onclick="pickAftn(this)">🔬 STEM</div>
+            <div class="pill" data-day="${day}" data-type="aftn" data-subj="Social Studies" onclick="pickAftn(this)">🌍 Social Studies</div>
+            <div class="pill" data-day="${day}" data-type="aftn" data-subj="Art"            onclick="pickAftn(this)">🎨 Art</div>
           </div>
         </div>
-        <div id="${day}-aftn-note" class="cycle-banner" style="display:none;"></div>
+        <div id="${day}-aftn-note" class="cycle-banner"></div>
         <div class="row2" style="margin-bottom:10px;">
+          <div class="fg"><label>Grade Level</label>
+            <select id="${day}-aftn-grade" onchange="svAftn('${day}','grade',this.value)">${GRADE_OPTIONS}</select>
+          </div>
           <div class="fg"><label>Topic / Unit</label>
-            <input type="text" id="${day}-aftn-topic" placeholder="e.g. States of Matter, Ancient Egypt, watercolor…"
-              oninput="saveAftn('${day}','topic',this.value)"/>
+            <textarea id="${day}-aftn-topic" placeholder="e.g. States of Matter, Ancient Egypt…"
+              oninput="svAftn('${day}','topic',this.value)"></textarea>
+          </div>
+        </div>
+        <div class="block-fields">
+          <div class="fg"><label>Lesson Plan / Activity</label>
+            <textarea id="${day}-aftn-plan" placeholder="Describe the activity, experiment, or project. For STEM: include both hands-on and written/textbook work."
+              oninput="svAftn('${day}','plan',this.value)"></textarea>
           </div>
           <div class="fg"><label>Materials / Resources</label>
-            <input type="text" id="${day}-aftn-mat" placeholder="e.g. textbook p.45, worksheet, supplies…"
-              oninput="saveAftn('${day}','materials',this.value)"/>
+            <textarea id="${day}-aftn-mat" placeholder="e.g. textbook p.45, worksheet, art supplies…"
+              oninput="svAftn('${day}','materials',this.value)"></textarea>
           </div>
-        </div>
-        <div class="fg"><label>Lesson Plan / Activity Description</label>
-          <textarea id="${day}-aftn-plan" placeholder="Describe the activity, experiment, textbook section, or project…"
-            oninput="saveAftn('${day}','plan',this.value)"></textarea>
         </div>
       </div>
     </div>
@@ -530,230 +464,174 @@ function buildDayHTML(day, di) {
   </div>`;
 }
 
-function aftnEmoji(subj) {
-  if(subj==='STEM') return '🔬';
-  if(subj==='Social Studies') return '🌍';
-  if(subj==='Art') return '🎨';
-  return '📚';
-}
-function aftnPlaceholder(subj) {
-  if(subj==='STEM') return 'e.g. States of Matter, Chapter 4 review…';
-  if(subj==='Social Studies') return 'e.g. Ancient Civilizations, Map Skills…';
-  if(subj==='Art') return 'e.g. Watercolor techniques, portfolio project…';
-  return '';
-}
-
-function intensiveBlock(day, blockId, time, label) {
+function intensiveHTML(day, block, label, time) {
   return `
   <div class="block-card block-intensive">
     <div class="block-header">📖 ${label} <span class="block-time">${time}</span></div>
     <div class="block-body">
       <div style="margin-bottom:10px;">
-        <label>Subject — Student Choice</label>
-        <div class="intens-subj-row">
-          <div class="intens-pill" data-day="${day}" data-block="${blockId}" data-subj="ELA" onclick="selectSubj(this)">ELA / Writing</div>
-          <div class="intens-pill" data-day="${day}" data-block="${blockId}" data-subj="Math" onclick="selectSubj(this)">Math</div>
-          <div class="intens-pill" data-day="${day}" data-block="${blockId}" data-subj="Reading" onclick="selectSubj(this)">Reading</div>
+        <label>Subject</label>
+        <div class="pill-row">
+          <div class="pill" data-day="${day}" data-block="${block}" data-subj="ELA"     onclick="pickIntens(this)">✏️ ELA / Writing</div>
+          <div class="pill" data-day="${day}" data-block="${block}" data-subj="Math"    onclick="pickIntens(this)">🔢 Math</div>
+          <div class="pill" data-day="${day}" data-block="${block}" data-subj="Reading" onclick="pickIntens(this)">📚 Reading</div>
         </div>
       </div>
-      <div class="intens-fields">
+      <div class="row2" style="margin-bottom:10px;">
+        <div class="fg"><label>Grade Level</label>
+          <select id="${day}-${block}-grade" onchange="svIntens('${day}','${block}','grade',this.value)">${GRADE_OPTIONS}</select>
+        </div>
         <div class="fg"><label>Topic / Concept</label>
-          <input type="text" id="${day}-${blockId}-topic" placeholder="e.g. Multiplying fractions, paragraph structure…"
-            oninput="saveIntens('${day}','${blockId}','topic',this.value)"/>
+          <textarea id="${day}-${block}-topic" placeholder="e.g. Multiplying fractions, persuasive writing…"
+            oninput="svIntens('${day}','${block}','topic',this.value)"></textarea>
         </div>
-        <div class="fg"><label>Materials / Resources</label>
-          <input type="text" id="${day}-${blockId}-mat" placeholder="e.g. Singapore Math 4A, K5 worksheet…"
-            oninput="saveIntens('${day}','${blockId}','materials',this.value)"/>
-        </div>
+      </div>
+      <div class="block-fields">
         <div class="fg"><label>Lesson Plan / Activity</label>
-          <textarea id="${day}-${blockId}-plan" placeholder="What will you do together? Steps, activities, problems…"
-            oninput="saveIntens('${day}','${blockId}','plan',this.value)"></textarea>
+          <textarea id="${day}-${block}-plan" placeholder="Steps, activities, problems to work through…"
+            oninput="svIntens('${day}','${block}','plan',this.value)"></textarea>
         </div>
         <div class="fg"><label>Notes / Differentiation</label>
-          <textarea id="${day}-${blockId}-notes" placeholder="Accommodations, pace adjustments, extension ideas…"
-            oninput="saveIntens('${day}','${blockId}','notes',this.value)"></textarea>
+          <textarea id="${day}-${block}-notes" placeholder="Accommodations, pacing, extension ideas…"
+            oninput="svIntens('${day}','${block}','notes',this.value)"></textarea>
         </div>
       </div>
     </div>
   </div>`;
 }
 
-function selectSubj(pill) {
+/* ── PILL SELECTION ── */
+function pickIntens(pill) {
   const { day, block, subj } = pill.dataset;
-  const group = pill.closest('.intens-subj-row');
-  group.querySelectorAll('.intens-pill').forEach(p => p.className = 'intens-pill');
-  if(state[day][block].subj === subj) {
-    state[day][block].subj = '';
-  } else {
-    const cls = subj==='ELA' ? 'sel-ela' : subj==='Math' ? 'sel-math' : 'sel-read';
-    pill.classList.add(cls);
-    state[day][block].subj = subj;
-  }
+  const row = pill.closest('.pill-row');
+  row.querySelectorAll('.pill').forEach(p => p.className = 'pill');
+  if(state[day][block].subj === subj) { state[day][block].subj = ''; return; }
+  const cls = subj==='ELA' ? 'sel-ela' : subj==='Math' ? 'sel-math' : 'sel-read';
+  pill.classList.add(cls);
+  state[day][block].subj = subj;
 }
 
-const AFTN_CSS = { STEM:'block-stem', 'Social Studies':'block-ss', Art:'block-art' };
-const AFTN_HEADER_BG = { STEM:'var(--green-l)', 'Social Studies':'var(--lav-l)', Art:'var(--sky-l)' };
+const AFTN_CSS   = { STEM:'block-stem', 'Social Studies':'block-ss', Art:'block-art' };
+const AFTN_BG    = { STEM:'var(--green-l)', 'Social Studies':'var(--lav-l)', Art:'var(--sky-l)' };
 const AFTN_NOTES = {
   STEM: 'Remember: STEM includes both hands-on experiments <em>and</em> textbook/written work.',
   'Social Studies': 'Incorporate primary sources, maps, or discussion where possible.',
   Art: 'Connect to a theme or cross-curricular topic when you can.'
 };
+const AFTN_EMOJI = { STEM:'🔬', 'Social Studies':'🌍', Art:'🎨' };
 
-function selectAftn(pill) {
+function pickAftn(pill) {
   const { day, subj } = pill.dataset;
-  const group = pill.closest('.intens-subj-row');
-  group.querySelectorAll('.intens-pill').forEach(p => p.className = 'intens-pill');
-
+  const row = pill.closest('.pill-row');
+  row.querySelectorAll('.pill').forEach(p => p.className = 'pill');
   if(state[day].afternoon.subj === subj) {
-    // deselect
     state[day].afternoon.subj = '';
-    resetAftnCard(day);
-    return;
+    resetAftnCard(day); return;
   }
-
-  const cls = subj==='STEM' ? 'sel-math' : subj==='Social Studies' ? 'sel-ela' : 'sel-read';
+  const cls = subj==='STEM' ? 'sel-stem' : subj==='Social Studies' ? 'sel-ss' : 'sel-art';
   pill.classList.add(cls);
   state[day].afternoon.subj = subj;
-
-  // Update card appearance
   const card = document.getElementById(day+'-aftn-card');
-  card.className = 'block-card ' + (AFTN_CSS[subj] || 'block-intensive');
-
-  const header = document.getElementById(day+'-aftn-header');
-  header.style.background = AFTN_HEADER_BG[subj] || '';
-  header.innerHTML = aftnEmoji(subj) + ' ' + subj + ' <span class="block-time">12:40–1:50 PM</span>';
-
+  card.className = 'block-card ' + (AFTN_CSS[subj]||'block-intensive');
+  const hdr = document.getElementById(day+'-aftn-hdr');
+  hdr.style.background = AFTN_BG[subj]||'';
+  hdr.innerHTML = AFTN_EMOJI[subj]+' '+subj+' <span class="block-time">12:40–1:50 PM</span>';
   const note = document.getElementById(day+'-aftn-note');
   note.style.display = 'flex';
-  note.innerHTML = 'ℹ️ ' + (AFTN_NOTES[subj] || '');
+  note.innerHTML = 'ℹ️ &nbsp;' + (AFTN_NOTES[subj]||'');
 }
 
 function resetAftnCard(day) {
-  const card = document.getElementById(day+'-aftn-card');
-  card.className = 'block-card block-intensive';
-  const header = document.getElementById(day+'-aftn-header');
-  header.style.background = '';
-  header.innerHTML = '🌀 Afternoon Block <span class="block-time">12:40–1:50 PM</span>';
+  document.getElementById(day+'-aftn-card').className = 'block-card block-intensive';
+  const hdr = document.getElementById(day+'-aftn-hdr');
+  hdr.style.background = '';
+  hdr.innerHTML = '🌀 Afternoon Block <span class="block-time">12:40–1:50 PM</span>';
   document.getElementById(day+'-aftn-note').style.display = 'none';
 }
 
-function saveAftn(day, field, val) {
-  state[day].afternoon[field] = val;
-}
+/* ── STATE SAVE ── */
+function sv(day, field, val)                  { state[day][field] = val; }
+function svIntens(day, block, field, val)     { state[day][block][field] = val; }
+function svAftn(day, field, val)              { state[day].afternoon[field] = val; }
 
-function saveIntens(day, block, field, val) {
-  state[day][block][field] = val;
-}
-function saveField(day, field, val) {
-  if(typeof val === 'object') state[day][field] = val;
-  else state[day][field] = val;
-}
-
-function syncStateToForm() {
+/* ── RESTORE PILLS (when returning to step 1) ── */
+function restorePills() {
   DAYS.forEach(day => {
     ['int1','int2','int3'].forEach(b => {
       const subj = state[day][b].subj;
-      if(subj) {
-        const pill = document.querySelector(`.intens-pill[data-day="${day}"][data-block="${b}"][data-subj="${subj}"]`);
-        if(pill) {
-          const cls = subj==='ELA' ? 'sel-ela' : subj==='Math' ? 'sel-math' : 'sel-read';
-          pill.classList.add(cls);
-        }
-      }
+      if(!subj) return;
+      const p = document.querySelector(`.pill[data-day="${day}"][data-block="${b}"][data-subj="${subj}"]`);
+      if(p) { const cls = subj==='ELA'?'sel-ela':subj==='Math'?'sel-math':'sel-read'; p.classList.add(cls); }
     });
-    // Restore afternoon selection
-    const aftnSubj = state[day].afternoon.subj;
-    if(aftnSubj) {
-      const pill = document.querySelector(`.intens-pill[data-day="${day}"][data-subj="${aftnSubj}"]`);
-      if(pill) selectAftn(pill);
+    const as = state[day].afternoon.subj;
+    if(as) {
+      const p = document.querySelector(`.pill[data-day="${day}"][data-type="aftn"][data-subj="${as}"]`);
+      if(p) pickAftn(p);
     }
   });
 }
 
-/* ══════════════════════════════════════
-   OVERVIEW
-══════════════════════════════════════ */
+/* ── OVERVIEW ── */
 function buildOverview() {
   const grid = document.getElementById('overview-grid');
   grid.innerHTML = '';
-
-  DAYS.forEach((day, di) => {
-    const aftn = state[day].afternoon.subj || '—';
-    const aftnCls = BLOCK_COLORS[aftn] || 'ov-int1';
+  DAYS.forEach(day => {
     const s = state[day];
-
-    const subLabel = (b) => {
-      const subj = s[b].subj || '—';
-      const topic = s[b].topic || '';
-      return `<strong>${subj}</strong>${topic ? '<br><span style="font-weight:400;font-size:10px;">'+topic+'</span>' : ''}`;
+    const aftn = s.afternoon.subj;
+    const aftnCls = OV_COLORS[aftn] || 'ov-blank';
+    const intLabel = (b) => {
+      const subj = s[b].subj; const grade = s[b].grade; const topic = s[b].topic;
+      if(!subj) return '<em style="font-weight:400;opacity:0.5;">—</em>';
+      return `${subj}${grade?'<br><span style="font-weight:500;opacity:0.7;">'+grade+'</span>':''}${topic?'<br><span style="font-weight:400;font-size:9px;">'+topic+'</span>':''}`;
     };
-
+    const aftnLabel = () => {
+      if(!aftn) return '<em style="font-weight:400;opacity:0.5;">—</em>';
+      const g = s.afternoon.grade; const t = s.afternoon.topic;
+      return `${aftn}${g?'<br><span style="font-weight:500;opacity:0.7;">'+g+'</span>':''}${t?'<br><span style="font-weight:400;font-size:9px;">'+t+'</span>':''}`;
+    };
     const col = document.createElement('div');
     col.className = 'ov-day';
     col.innerHTML = `
       <div class="ov-day-head">${DAY_LABELS[day]}</div>
       <div class="ov-day-body">
         <div class="ov-block ov-greeting">🌅 Warm-Up<span class="ov-time">9:00–9:05</span></div>
-        <div class="ov-block ov-int1">📖 ${subLabel('int1')}<span class="ov-time">9:05–10:00</span></div>
-        <div class="ov-block ov-int2">📖 ${subLabel('int2')}<span class="ov-time">10:10–11:05</span></div>
-        <div class="ov-block ov-int3">📖 ${subLabel('int3')}<span class="ov-time">11:15–12:00</span></div>
+        <div class="ov-block ov-int">📖 ${intLabel('int1')}<span class="ov-time">9:05–10:00</span></div>
+        <div class="ov-block ov-int">📖 ${intLabel('int2')}<span class="ov-time">10:10–11:05</span></div>
+        <div class="ov-block ov-int">📖 ${intLabel('int3')}<span class="ov-time">11:15–12:00</span></div>
         <div class="ov-block ov-lunch">🥗 Lunch<span class="ov-time">12:00–12:40</span></div>
-        <div class="ov-block ${aftnCls}">${aftnEmoji(aftn)} ${aftn}<span class="ov-time">12:40–1:50</span></div>
+        <div class="ov-block ${aftnCls}">${aftn ? (AFTN_EMOJI[aftn]||'')+'&nbsp;'+aftnLabel() : aftnLabel()}<span class="ov-time">12:40–1:50</span></div>
       </div>`;
     grid.appendChild(col);
   });
 }
 
-/* ══════════════════════════════════════
-   OUTPUT / EXPORT
-══════════════════════════════════════ */
+/* ── EXPORT ── */
 function buildOutput() {
-  const name    = document.getElementById('s-name').value.trim() || 'Student';
-  const teacher = document.getElementById('s-teacher').value.trim() || '—';
-  const grade   = document.getElementById('s-grade').value || '—';
-  const weekOf  = document.getElementById('s-weekof').value;
-  const weekStr = weekOf ? new Date(weekOf+'T00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '—';
-  const goals   = document.getElementById('s-goals').value.trim();
-  const accomm  = document.getElementById('s-accomm').value.trim();
-
   let out = `╔══════════════════════════════════════════════════════════╗
 ║     MIRACULOUS MINDS — WEEKLY HOMESCHOOL LESSON PLAN     ║
-╚══════════════════════════════════════════════════════════╝
+╚══════════════════════════════════════════════════════════╝\n\n`;
 
-STUDENT:   ${name}
-GRADE:     ${grade}
-TEACHER:   ${teacher}
-WEEK OF:   ${weekStr}
-
-`;
-  if(goals)  out += `WEEKLY GOALS\n${'─'.repeat(50)}\n${goals}\n\n`;
-  if(accomm) out += `ACCOMMODATIONS\n${'─'.repeat(50)}\n${accomm}\n\n`;
-
-  DAYS.forEach((day) => {
-    const aftn = state[day].afternoon.subj || '(not selected)';
+  DAYS.forEach(day => {
     const s = state[day];
     out += `${'═'.repeat(56)}\n${DAY_LABELS[day].toUpperCase()}\n${'═'.repeat(56)}\n\n`;
-
-    if(s.greetingNote) out += `  🌅 Warm-Up Note: ${s.greetingNote}\n\n`;
-
+    if(s.greetingNote) out += `  🌅 Warm-Up: ${s.greetingNote}\n\n`;
     ['int1','int2','int3'].forEach((b, bi) => {
       const times = ['9:05–10:00 AM','10:10–11:05 AM','11:15 AM–12:00 PM'];
       const blk = s[b];
       out += `  INTENSIVE BLOCK ${bi+1}  (${times[bi]})\n`;
-      out += `  Subject:  ${blk.subj || '(not selected)'}\n`;
-      if(blk.topic)     out += `  Topic:    ${blk.topic}\n`;
-      if(blk.materials) out += `  Materials: ${blk.materials}\n`;
-      if(blk.plan)      out += `  Plan:\n${blk.plan.split('\n').map(l=>'    '+l).join('\n')}\n`;
-      if(blk.notes)     out += `  Notes:\n${blk.notes.split('\n').map(l=>'    '+l).join('\n')}\n`;
+      out += `  Subject:  ${blk.subj||'(not selected)'}\n`;
+      if(blk.grade)    out += `  Grade:    ${blk.grade}\n`;
+      if(blk.topic)    out += `  Topic:    ${blk.topic}\n`;
+      if(blk.plan)     out += `  Plan:\n${blk.plan.split('\n').map(l=>'    '+l).join('\n')}\n`;
+      if(blk.notes)    out += `  Notes:\n${blk.notes.split('\n').map(l=>'    '+l).join('\n')}\n`;
       out += '\n';
     });
-
     out += `  LUNCH  (12:00–12:40 PM)\n`;
     if(s.lunchNote) out += `  Note: ${s.lunchNote}\n`;
     out += '\n';
-
-    out += `  AFTERNOON — ${aftn}  (12:40–1:50 PM)\n`;
     const af = s.afternoon;
+    out += `  AFTERNOON — ${af.subj||'(not selected)'}  (12:40–1:50 PM)\n`;
+    if(af.grade)     out += `  Grade:     ${af.grade}\n`;
     if(af.topic)     out += `  Topic:     ${af.topic}\n`;
     if(af.materials) out += `  Materials: ${af.materials}\n`;
     if(af.plan)      out += `  Plan:\n${af.plan.split('\n').map(l=>'    '+l).join('\n')}\n`;
@@ -765,11 +643,10 @@ WEEK OF:   ${weekStr}
 }
 
 function copyOutput() {
-  const text = document.getElementById('output-text').textContent;
-  navigator.clipboard.writeText(text).then(() => {
+  navigator.clipboard.writeText(document.getElementById('output-text').textContent).then(() => {
     const t = document.getElementById('copy-toast');
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2200);
+    setTimeout(() => t.classList.remove('show'), 2000);
   });
 }
 
@@ -777,31 +654,20 @@ function clearAll() {
   if(!confirm('Clear everything and start over?')) return;
   DAYS.forEach(d => {
     state[d] = {
-      int1:{subj:'',topic:'',plan:'',notes:'',materials:''},
-      int2:{subj:'',topic:'',plan:'',notes:'',materials:''},
-      int3:{subj:'',topic:'',plan:'',notes:'',materials:''},
-      afternoon:{subj:'',topic:'',plan:'',materials:''},
+      int1:{subj:'',grade:'',topic:'',plan:'',notes:''},
+      int2:{subj:'',grade:'',topic:'',plan:'',notes:''},
+      int3:{subj:'',grade:'',topic:'',plan:'',notes:''},
+      afternoon:{subj:'',grade:'',topic:'',plan:'',materials:''},
       greetingNote:'', lunchNote:''
     };
   });
-  document.getElementById('day-panels').dataset.built = '';
   document.getElementById('day-panels').innerHTML = '';
-  ['s-name','s-teacher','s-weekof','s-goals','s-accomm','s-age'].forEach(id => {
-    const el = document.getElementById(id);
-    if(el) el.value = '';
-  });
-  document.getElementById('s-grade').value = '';
+  builtPanels = false;
   goStep(1);
 }
 
-/* set default week-of to next Monday */
-(function() {
-  const today = new Date();
-  const day = today.getDay();
-  const diff = day === 0 ? 1 : 8 - day;
-  const next = new Date(today); next.setDate(today.getDate() + diff);
-  document.getElementById('s-weekof').valueAsDate = next;
-})();
+// init
+buildDayPanels();
 </script>
 </body>
 </html>
